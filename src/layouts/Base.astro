@@ -1,4 +1,5 @@
 ---
+import { u } from '../lib/url';
 import '../styles/global.css';
 import { config } from '../config';
 import { firma } from '../data/firma';
@@ -44,7 +45,7 @@ const jsonLd = {
     <meta name="description" content={description} />
     {config.koncepcja && <meta name="robots" content="noindex, nofollow" />}
     <meta name="theme-color" content="#231f20" />
-    <link rel="icon" type="image/png" href="/img/jkserwis-logo.png" />
+    <link rel="icon" type="image/png" href={u('/img/jkserwis-logo.png')} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:locale" content="pl_PL" />

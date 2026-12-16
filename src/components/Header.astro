@@ -1,4 +1,5 @@
 ---
+import { u } from '../lib/url';
 import { firma } from '../data/firma';
 const nav = [
   { href: '/serwis-wozkow-widlowych/', label: 'Serwis' },
@@ -12,13 +13,13 @@ const tel = firma.telefony[0];
 ---
 <header class="hdr">
   <div class="wrap hdr__in">
-    <a href="/" class="hdr__logo" aria-label="J.K. SERWIS – strona główna">
-      <img src="/img/jkserwis-logo.png" width="98" height="77" alt="J.K. SERWIS" />
+    <a href={u('/')} class="hdr__logo" aria-label="J.K. SERWIS – strona główna">
+      <img src={u('/img/jkserwis-logo.png')} width="98" height="77" alt="J.K. SERWIS" />
     </a>
     <nav class="hdr__nav" aria-label="Główna nawigacja">
       <ul>
         {nav.map((n) => (
-          <li><a href={n.href} aria-current={path === n.href ? 'page' : undefined}>{n.label}</a></li>
+          <li><a href={u(n.href)} aria-current={path === u(n.href) ? 'page' : undefined}>{n.label}</a></li>
         ))}
       </ul>
     </nav>
@@ -29,7 +30,7 @@ const tel = firma.telefony[0];
   </div>
   <nav class="hdr__mnav wrap" aria-label="Nawigacja (mobilna)">
     <ul>
-      {nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+      {nav.map((n) => <li><a href={u(n.href)}>{n.label}</a></li>)}
     </ul>
   </nav>
 </header>

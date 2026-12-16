@@ -15,6 +15,6 @@ Typ projektu: **KONCEPCJA** (wstępna propozycja do rozmowy z firmą, nie oficja
 
 ## Technika
 
-- Astro (statyczne), `npm run build` → `dist/`.
+- Astro 5 (statyczne, Node ≥ 18.20.8), `npm run build` → `dist/`. Ścieżki wewnętrzne zawsze przez `u()` z `src/lib/url.ts` (obsługa `base` na GitHub Pages).
 - Formularze: Web3Forms, klucz w `src/config.ts` (`web3formsKey`); pusty = tryb demo.
 - Kolory z oryginału: czerwień logo `#ed1c24`, grafit `#231f20`, szarość `#dedede` (`src/styles/global.css`).

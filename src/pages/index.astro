@@ -1,4 +1,5 @@
 ---
+import { u } from '../lib/url';
 import Base from '../layouts/Base.astro';
 import CallLinks from '../components/CallLinks.astro';
 import ServiceForm from '../components/ServiceForm.astro';
@@ -25,7 +26,7 @@ import { wozki } from '../data/wozki';
         </div>
       </div>
       <figure class="hero__photo">
-        <img src="/img/wozek-widlowy-linde-h120.webp" width="556" height="398" alt="Wózek widłowy Linde" fetchpriority="high" />
+        <img src={u('/img/wozek-widlowy-linde-h120.webp')} width="556" height="398" alt="Wózek widłowy Linde" fetchpriority="high" />
       </figure>
     </div>
 
@@ -42,7 +43,7 @@ import { wozki } from '../data/wozki';
         <span class="path__d">Kupno, wynajem albo sprowadzenie wózka na zamówienie.</span>
         <span class="path__go" aria-hidden="true">Zobacz wózki →</span>
       </a>
-      <a class="path" href="/kurs-wozki-widlowe/" role="listitem">
+      <a class="path" href={u('/kurs-wozki-widlowe/')} role="listitem">
         <span class="path__n">3</span>
         <span class="path__t">Kurs na wózki widłowe</span>
         <span class="path__d">Szkolenie operatorów wózków widłowych. Terminy i zapisy.</span>
@@ -67,7 +68,7 @@ import { wozki } from '../data/wozki';
       <h2>Co robimy</h2>
 
       <div class="feat">
-        <img src="/img/samochody-serwisowe-jk-serwis.webp" width="556" height="417" alt="Samochody serwisowe J.K. SERWIS przed siedzibą firmy" loading="lazy" />
+        <img src={u('/img/samochody-serwisowe-jk-serwis.webp')} width="556" height="417" alt="Samochody serwisowe J.K. SERWIS przed siedzibą firmy" loading="lazy" />
         <div>
           <h3 class="feat__h">Serwis i naprawy wózków widłowych i podnośników koszowych</h3>
           <p>Wieloletnie doświadczenie w serwisowaniu i naprawie wózków widłowych oraz podnośników koszowych.</p>
@@ -78,7 +79,7 @@ import { wozki } from '../data/wozki';
             <li>części zamienne od dostawców krajowych i zagranicznych.</li>
           </ul>
           <p><Todo>czas reakcji, obszar dojazdu, stawki lub zasady wyceny</Todo></p>
-          <a class="btn btn--brand" href="/serwis-wozkow-widlowych/">Serwis wózków widłowych – więcej</a>
+          <a class="btn btn--brand" href={u('/serwis-wozkow-widlowych/')}>Serwis wózków widłowych – więcej</a>
         </div>
       </div>
 
@@ -122,7 +123,7 @@ import { wozki } from '../data/wozki';
         <p class="eyebrow">Przeglądy UDT</p>
         <h2>Przeglądy konserwacyjne urządzeń dozorowych</h2>
         <p class="lead">Robimy przeglądy konserwacyjne i pomagamy przygotować urządzenie do odbioru UDT. Urządzeniom odebranym przez UDT wykonujemy comiesięczne przeglądy okresowe.</p>
-        <a class="btn btn--accent" href="/przeglady-udt/">Przeglądy UDT – szczegóły</a>
+        <a class="btn btn--accent" href={u('/przeglady-udt/')}>Przeglądy UDT – szczegóły</a>
       </div>
       <ol class="udt__list">
         <li><span>01</span>Wózki widłowe</li>
@@ -145,7 +146,7 @@ import { wozki } from '../data/wozki';
           <p class="callbox__h"><Todo>godziny pracy serwisu</Todo></p>
         </div>
         <figure class="small-photo">
-          <img src="/img/pomoc-drogowa-transport-wozka.webp" width="556" height="416" alt="Pomoc drogowa J.K. SERWIS z wózkiem widłowym i podnośnikiem na lawecie" loading="lazy" />
+          <img src={u('/img/pomoc-drogowa-transport-wozka.webp')} width="556" height="416" alt="Pomoc drogowa J.K. SERWIS z wózkiem widłowym i podnośnikiem na lawecie" loading="lazy" />
           <figcaption>Transport i pomoc drogowa do 6,5 t</figcaption>
         </figure>
       </div>
@@ -165,7 +166,7 @@ import { wozki } from '../data/wozki';
       <div class="wgrid">
         {wozki.map((w) => <WozekCard w={w} />)}
       </div>
-      <p class="wmore"><a href="/wozki-widlowe-uzywane/">Wszystkie wózki widłowe używane →</a></p>
+      <p class="wmore"><a href={u('/wozki-widlowe-uzywane/')}>Wszystkie wózki widłowe używane →</a></p>
 
       <div class="order" id="zamowienie-wozka">
         <div>
@@ -183,14 +184,14 @@ import { wozki } from '../data/wozki';
   <section class="section" id="szkolenia">
     <div class="wrap kurs">
       <figure class="small-photo">
-        <img src="/img/szkolenie-operator-wozka.webp" width="556" height="306" alt="Operator wózka widłowego w kamizelce i kasku" loading="lazy" />
+        <img src={u('/img/szkolenie-operator-wozka.webp')} width="556" height="306" alt="Operator wózka widłowego w kamizelce i kasku" loading="lazy" />
       </figure>
       <div>
         <p class="eyebrow">Szkolenia</p>
         <h2>Kurs na wózki widłowe w Krakowie</h2>
         <p class="lead">Prowadzimy szkolenia operatorów wózków widłowych. Na osobnej stronie zebraliśmy wszystko o kursie i formularz zapisu.</p>
         <p><Todo>dla kogo, terminy, cena, czas trwania, egzamin</Todo></p>
-        <a class="btn btn--brand" href="/kurs-wozki-widlowe/">Kurs na wózki widłowe – zapisy</a>
+        <a class="btn btn--brand" href={u('/kurs-wozki-widlowe/')}>Kurs na wózki widłowe – zapisy</a>
       </div>
     </div>
   </section>
@@ -223,7 +224,7 @@ import { wozki } from '../data/wozki';
           <h3>Dane firmy</h3>
           <p>{firma.nazwaPelna}<br />NIP {firma.nip}</p>
           <a href={firma.rzetelnaFirma.href} target="_blank" rel="noopener" class="badge" title="Wizytówka w programie Rzetelna Firma">
-            <img src="/img/rzetelna-firma-odznaka.png" width="136" height="59" alt="Rzetelna Firma – wizytówka J.K. SERWIS" loading="lazy" />
+            <img src={u('/img/rzetelna-firma-odznaka.png')} width="136" height="59" alt="Rzetelna Firma – wizytówka J.K. SERWIS" loading="lazy" />
           </a>
         </div>
       </div>
