@@ -1,4 +1,5 @@
 ---
+import { u } from '../lib/url';
 import { firma } from '../data/firma';
 import { config } from '../config';
 ---
@@ -23,15 +24,15 @@ import { config } from '../config';
     <div>
       <p class="ftr__h">Oferta</p>
       <ul class="ftr__list">
-        <li><a href="/serwis-wozkow-widlowych/">Serwis wózków widłowych</a></li>
-        <li><a href="/przeglady-udt/">Przeglądy UDT</a></li>
-        <li><a href="/wozki-widlowe-uzywane/">Wózki widłowe używane</a></li>
-        <li><a href="/kurs-wozki-widlowe/">Kurs na wózki widłowe</a></li>
+        <li><a href={u('/serwis-wozkow-widlowych/')}>Serwis wózków widłowych</a></li>
+        <li><a href={u('/przeglady-udt/')}>Przeglądy UDT</a></li>
+        <li><a href={u('/wozki-widlowe-uzywane/')}>Wózki widłowe używane</a></li>
+        <li><a href={u('/kurs-wozki-widlowe/')}>Kurs na wózki widłowe</a></li>
       </ul>
     </div>
     <div>
       <a href={firma.rzetelnaFirma.href} target="_blank" rel="noopener" class="ftr__badge">
-        <img src="/img/rzetelna-firma-odznaka.png" width="136" height="59" alt="Rzetelna Firma – wizytówka J.K. SERWIS" loading="lazy" />
+        <img src={u('/img/rzetelna-firma-odznaka.png')} width="136" height="59" alt="Rzetelna Firma – wizytówka J.K. SERWIS" loading="lazy" />
       </a>
     </div>
   </div>

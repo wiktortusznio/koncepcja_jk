@@ -1,4 +1,5 @@
 ---
+import { u } from '../lib/url';
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import ServiceForm from '../components/ServiceForm.astro';
@@ -35,7 +36,7 @@ import Todo from '../components/Todo.astro';
         <Todo block>obsługiwane marki (lista), typowe naprawy, czas reakcji, obszar dojazdu, zasady wyceny, gwarancja na naprawę, godziny pracy</Todo>
       </div>
       <figure class="small-photo">
-        <img src="/img/samochody-serwisowe-jk-serwis.webp" width="556" height="417" alt="Samochody serwisowe J.K. SERWIS przed siedzibą firmy" />
+        <img src={u('/img/samochody-serwisowe-jk-serwis.webp')} width="556" height="417" alt="Samochody serwisowe J.K. SERWIS przed siedzibą firmy" />
         <figcaption>Samochody serwisowe J.K. SERWIS</figcaption>
       </figure>
     </div>
@@ -46,7 +47,7 @@ import Todo from '../components/Todo.astro';
       <div>
         <h2>Zgłoś serwis</h2>
         <p class="lead">Opisz krótko problem – oddzwonimy. W pilnej sprawie najlepiej zadzwonić.</p>
-        <p><a href="/przeglady-udt/">Przeglądy UDT – jakie urządzenia →</a></p>
+        <p><a href={u('/przeglady-udt/')}>Przeglądy UDT – jakie urządzenia →</a></p>
       </div>
       <div class="panel"><ServiceForm id="form-serwis-p" /></div>
     </div>
