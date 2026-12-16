@@ -1,0 +1,44 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import WozekCard from '../components/WozekCard.astro';
+import OrderForm from '../components/OrderForm.astro';
+import Todo from '../components/Todo.astro';
+import { wozki } from '../data/wozki';
+---
+<Base
+  title="Wózki widłowe używane Linde od 1,6 t – Kraków | J.K. SERWIS"
+  description="Używane wózki widłowe, głównie Linde, od 1,6 t: Diesel, LPG, elektryczne. Weryfikowany stan techniczny, zgodność z wymaganiami UDT. Sprowadzimy wózek na zamówienie."
+>
+  <PageHero
+    crumb="Wózki widłowe używane"
+    eyebrow="Sprzedaż · wynajem"
+    title="Wózki widłowe używane – głównie Linde"
+    lead="W ciągłej ofercie używane wózki widłowe Linde – od 1,6 t, Diesel, LPG i elektryczne. Stan techniczny każdego wózka szczegółowo weryfikujemy; oferowane wózki spełniają wymagania bezpieczeństwa Urzędu Dozoru Technicznego. Sprowadzimy każdy wózek na zamówienie."
+  />
+
+  <section class="section">
+    <div class="wrap">
+      <h2>Aktualna oferta</h2>
+      <Todo block>aktualna lista wózków ze zdjęciami (dane w pliku src/data/wozki.ts)</Todo>
+      <div class="wgrid">
+        {wozki.map((w) => <WozekCard w={w} />)}
+      </div>
+      <h3 style="margin-top:2.5rem">Wynajem</h3>
+      <p><Todo>warunki wynajmu wózków: okres, dostępne wózki, cena, dowóz</Todo></p>
+    </div>
+  </section>
+
+  <section class="section section--grey" id="zamowienie-wozka">
+    <div class="wrap split">
+      <div>
+        <h2>Nie ma tego, czego szukasz?</h2>
+        <p class="lead">Sprowadzimy wózek na zamówienie. Napisz, czego potrzebujesz – do kupienia albo wynajęcia.</p>
+      </div>
+      <div class="panel"><OrderForm /></div>
+    </div>
+  </section>
+</Base>
+<style>
+  .wgrid { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); margin-top: 1.5rem; }
+</style>

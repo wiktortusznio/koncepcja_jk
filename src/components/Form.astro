@@ -1,0 +1,78 @@
+---
+/**
+ * Formularz Web3Forms. Pola przekazuje się w slocie.
+ * Pusty config.web3formsKey = TRYB DEMO: nic nie jest wysyłane, pokazuje się komunikat.
+ */
+import { config } from '../config';
+interface Props { id: string; subject: string; submitLabel: string; }
+const { id, subject, submitLabel } = Astro.props;
+const demo = !config.web3formsKey;
+---
+<form
+  id={id}
+  class="form"
+  action="https://api.web3forms.com/submit"
+  method="POST"
+  data-w3f
+  data-demo={demo ? 'true' : 'false'}
+>
+  <input type="hidden" name="access_key" value={config.web3formsKey} />
+  <input type="hidden" name="subject" value={subject} />
+  <input type="hidden" name="from_name" value="Strona J.K. SERWIS (koncepcja)" />
+  <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+  <slot />
+
+  <label class="form__consent">
+    <input type="checkbox" name="zgoda" required />
+    <span>Zgadzam się na kontakt w sprawie tego zgłoszenia. Administrator danych: J.K. SERWIS Jacek Kłosiński.
+    <span class="todo">[DO UZUPEŁNIENIA: link do polityki prywatności / klauzuli RODO]</span></span>
+  </label>
+
+  <div>
+    <button type="submit" class="btn btn--accent">{submitLabel}</button>
+  </div>
+  <p class="form__status" role="status" aria-live="polite" hidden></p>
+  {demo && <p class="hint" style="font-size:.85rem;color:var(--muted);margin:0">Koncepcja: formularz działa w trybie demonstracyjnym i nie wysyła danych.</p>}
+</form>
+
+<script>
+  const forms = document.querySelectorAll<HTMLFormElement>('form[data-w3f]');
+  forms.forEach((form) => {
+    if (form.dataset.bound) return;
+    form.dataset.bound = '1';
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const status = form.querySelector<HTMLElement>('.form__status')!;
+      const btn = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
+      const show = (cls: string, msg: string) => {
+        status.className = 'form__status ' + cls;
+        status.textContent = msg;
+        status.hidden = false;
+      };
+      if (form.dataset.demo === 'true') {
+        show('form__status--demo', 'Tryb demonstracyjny: w finalnej wersji zgłoszenie trafi na biuro@jkserwis.com.pl. W pilnej sprawie prosimy dzwonić.');
+        return;
+      }
+      btn.disabled = true;
+      try {
+        const res = await fetch(form.action, {
+          method: 'POST',
+          headers: { Accept: 'application/json' },
+          body: new FormData(form),
+        });
+        const json = await res.json();
+        if (json.success) {
+          form.reset();
+          show('form__status--ok', 'Dziękujemy, zgłoszenie zostało wysłane. Oddzwonimy.');
+        } else {
+          show('form__status--err', 'Nie udało się wysłać formularza. Prosimy zadzwonić.');
+        }
+      } catch {
+        show('form__status--err', 'Brak połączenia. Prosimy zadzwonić.');
+      } finally {
+        btn.disabled = false;
+      }
+    });
+  });
+</script>

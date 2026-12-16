@@ -1,0 +1,38 @@
+---
+import Form from './Form.astro';
+interface Props { id?: string }
+const { id = 'form-serwis' } = Astro.props;
+---
+<Form id={id} subject="Zgłoszenie serwisu – strona www" submitLabel="Wyślij zgłoszenie serwisu">
+  <div class="form__row form__row--2">
+    <div class="field">
+      <label for={`${id}-urzadzenie`}>Urządzenie</label>
+      <select id={`${id}-urzadzenie`} name="urzadzenie" required>
+        <option value="">— wybierz —</option>
+        <option>Wózek widłowy</option>
+        <option>Podnośnik koszowy</option>
+        <option>Klapa załadowcza</option>
+        <option>Żuraw przenośny</option>
+        <option>Inne</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for={`${id}-marka`}>Marka i model <span class="hint">(jeśli znane)</span></label>
+      <input id={`${id}-marka`} name="marka" type="text" placeholder="np. Linde" />
+    </div>
+  </div>
+  <div class="field">
+    <label for={`${id}-opis`}>Co się dzieje?</label>
+    <textarea id={`${id}-opis`} name="opis" required placeholder="np. wózek nie podnosi, wyciek oleju, zbliża się przegląd UDT…"></textarea>
+  </div>
+  <div class="form__row form__row--2">
+    <div class="field">
+      <label for={`${id}-miejscowosc`}>Miejscowość</label>
+      <input id={`${id}-miejscowosc`} name="miejscowosc" type="text" required autocomplete="address-level2" />
+    </div>
+    <div class="field">
+      <label for={`${id}-telefon`}>Telefon</label>
+      <input id={`${id}-telefon`} name="telefon" type="tel" required autocomplete="tel" inputmode="tel" />
+    </div>
+  </div>
+</Form>

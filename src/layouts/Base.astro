@@ -1,0 +1,63 @@
+---
+import '../styles/global.css';
+import { config } from '../config';
+import { firma } from '../data/firma';
+import KoncepcjaBanner from '../components/KoncepcjaBanner.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import MobileBar from '../components/MobileBar.astro';
+
+interface Props { title: string; description: string; }
+const { title, description } = Astro.props;
+
+/**
+ * JSON-LD LocalBusiness – tylko potwierdzone dane.
+ * Adres celowo pominięty: DO POTWIERDZENIA (dwa różne adresy na obecnej stronie).
+ * Dodać `address`, `url`, `geo`, `openingHours` po potwierdzeniu przez firmę.
+ */
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'LocalBusiness',
+  name: firma.nazwa,
+  legalName: firma.nazwaPelna,
+  taxID: firma.nip,
+  email: firma.email,
+  telephone: firma.telefony.map((t) => t.href.replace('tel:', '')),
+  areaServed: 'Kraków i okolice',
+  makesOffer: [
+    'Sprzedaż używanych wózków widłowych',
+    'Wynajem wózków widłowych',
+    'Serwis i naprawy wózków widłowych i podnośników koszowych',
+    'Przeglądy konserwacyjne UDT',
+    'Transport i pomoc drogowa do 6,5 t',
+    'Szkolenia operatorów wózków widłowych',
+    'Części zamienne i opony do wózków widłowych',
+  ].map((name) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name } })),
+};
+---
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {config.koncepcja && <meta name="robots" content="noindex, nofollow" />}
+    <meta name="theme-color" content="#231f20" />
+    <link rel="icon" type="image/png" href="/img/jkserwis-logo.png" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:locale" content="pl_PL" />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body>
+    <a href="#tresc" class="visually-hidden">Przejdź do treści</a>
+    <KoncepcjaBanner />
+    <Header />
+    <main id="tresc">
+      <slot />
+    </main>
+    <Footer />
+    <MobileBar />
+  </body>
+</html>

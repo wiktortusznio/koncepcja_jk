@@ -1,0 +1,57 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import ServiceForm from '../components/ServiceForm.astro';
+import Todo from '../components/Todo.astro';
+const urzadzenia = ['Wózki widłowe', 'Klapy załadowcze', 'Podnośniki koszowe', 'Żurawie przenośne'];
+---
+<Base
+  title="Przeglądy UDT wózków widłowych, podnośników i klap – Kraków | J.K. SERWIS"
+  description="Przeglądy konserwacyjne UDT: wózki widłowe, klapy załadowcze, podnośniki koszowe, żurawie przenośne. Pomoc w przygotowaniu do odbioru UDT. Kraków i okolice."
+>
+  <PageHero
+    crumb="Przeglądy UDT"
+    eyebrow="Przeglądy UDT"
+    title="Przeglądy UDT wózków widłowych i podnośników"
+    lead="Wykonujemy przeglądy konserwacyjne urządzeń i pomagamy przygotować je do odbioru UDT."
+  >
+    <div style="margin-top:1.5rem"><a href="#zamow-przeglad" class="btn btn--accent">Zamów przegląd</a></div>
+  </PageHero>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>Jakie urządzenia</h2>
+      <ol class="ulist">
+        {urzadzenia.map((u, i) => <li><span>{String(i + 1).padStart(2, '0')}</span>{u}</li>)}
+      </ol>
+      <div class="two">
+        <div>
+          <h3>Przeglądy okresowe</h3>
+          <p>Urządzeniom odebranym przez UDT wykonujemy comiesięczne przeglądy okresowe.</p>
+        </div>
+        <div>
+          <h3>Przygotowanie do odbioru UDT</h3>
+          <p>Pomagamy przygotować urządzenie do odbioru przez UDT.</p>
+        </div>
+      </div>
+      <Todo block>co obejmuje przegląd, jak często dla poszczególnych urządzeń (wg firmy), czy firma prowadzi dokumentację / dziennik konserwacji, cennik lub zasady wyceny</Todo>
+    </div>
+  </section>
+
+  <section class="section section--grey" id="zamow-przeglad">
+    <div class="wrap split">
+      <div>
+        <h2>Zamów przegląd</h2>
+        <p class="lead">Wybierz urządzenie i napisz, czego potrzebujesz (przegląd, przygotowanie do odbioru UDT, naprawa).</p>
+      </div>
+      <div class="panel"><ServiceForm id="form-udt" /></div>
+    </div>
+  </section>
+</Base>
+<style>
+  .ulist { list-style: none; padding: 0; margin: 1.5rem 0 2.5rem; display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+  .ulist li { display: flex; gap: 0.9rem; align-items: baseline; padding: 1.2rem; background: var(--brand-ink); color: #fff; border-left: 5px solid var(--red); font-weight: 800; font-size: 1.35rem; font-stretch: 88%; border-radius: var(--radius); }
+  .ulist span { color: var(--accent-on-dark); font-size: 0.95rem; }
+  .two { display: grid; gap: 2rem; margin-bottom: 1.5rem; }
+  @media (min-width: 760px) { .two { grid-template-columns: 1fr 1fr; } }
+</style>
