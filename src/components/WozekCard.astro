@@ -1,0 +1,40 @@
+---
+import type { Wozek } from '../data/wozki';
+import Placeholder from './Placeholder.astro';
+interface Props { w: Wozek }
+const { w } = Astro.props;
+const T = '[DO UZUPEŁNIENIA]';
+const fmt = (n: number) => n.toLocaleString('pl-PL');
+const rows: [string, string | null][] = [
+  ['Napęd', w.naped],
+  ['Udźwig', w.udzwigT != null ? `${fmt(w.udzwigT)} t` : null],
+  ['Rok produkcji', w.rok != null ? String(w.rok) : null],
+  ['Motogodziny', w.motogodziny != null ? `${fmt(w.motogodziny)} mth` : null],
+];
+---
+<article class="wcard">
+  {w.zdjecie
+    ? <img src={w.zdjecie} alt={w.model ?? 'Wózek widłowy'} loading="lazy" />
+    : <Placeholder text="W finalnej wersji: zdjęcia Państwa wózków i realizacji" />}
+  <div class="wcard__body">
+    <h3>{w.model ?? <span class="todo">Model {T}</span>}</h3>
+    <dl>
+      {rows.map(([k, v]) => (<><dt>{k}</dt><dd>{v ?? <span class="todo">{T}</span>}</dd></>))}
+    </dl>
+    <p class="wcard__price">
+      Cena: {w.cenaNetto != null ? `${fmt(w.cenaNetto)} zł netto` : <span class="todo">{T}</span>}
+    </p>
+    <a href="#zamowienie-wozka" class="btn btn--ghost">Zapytaj o ten wózek</a>
+  </div>
+</article>
+<style>
+  .wcard { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; }
+  .wcard :global(.ph) { border-radius: 0; border-width: 0 0 2px; }
+  .wcard__body { padding: 1.1rem 1.2rem 1.3rem; display: flex; flex-direction: column; flex: 1; }
+  .wcard h3 { font-size: 1.2rem; margin-bottom: 0.75rem; }
+  dl { display: grid; grid-template-columns: auto 1fr; gap: 0.3rem 1rem; margin: 0 0 0.9rem; font-size: 0.95rem; }
+  dt { color: var(--muted); }
+  dd { margin: 0; font-weight: 600; }
+  .wcard__price { font-weight: 800; font-size: 1.1rem; margin-top: auto; }
+  .wcard .btn { align-self: flex-start; color: var(--brand); }
+</style>

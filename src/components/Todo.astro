@@ -1,0 +1,10 @@
+---
+/** Widoczny znacznik luki w treści. Treść slotu = czego brakuje. */
+interface Props { block?: boolean; kind?: 'uzupelnienia' | 'potwierdzenia' }
+const { block = false, kind = 'uzupelnienia' } = Astro.props;
+const label = kind === 'potwierdzenia' ? 'DO POTWIERDZENIA' : 'DO UZUPEŁNIENIA';
+const hasText = Astro.slots.has('default');
+---
+{block
+  ? <p class="todo todo--block">[{label}{hasText && ': '}<slot />]</p>
+  : <span class="todo">[{label}{hasText && ': '}<slot />]</span>}

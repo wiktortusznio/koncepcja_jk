@@ -1,0 +1,58 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import ServiceForm from '../components/ServiceForm.astro';
+import Todo from '../components/Todo.astro';
+---
+<Base
+  title="Serwis wózków widłowych Kraków – naprawy, serwis u klienta | J.K. SERWIS"
+  description="Serwis i naprawy wózków widłowych i podnośników koszowych różnych marek w Krakowie i okolicach. Serwis u klienta, przeglądy UDT, części zamienne i opony."
+>
+  <PageHero
+    crumb="Serwis wózków widłowych"
+    eyebrow="Serwis · Kraków i okolice"
+    title="Serwis wózków widłowych w Krakowie"
+    lead="Wieloletnie doświadczenie w serwisowaniu i naprawie wózków widłowych oraz podnośników koszowych różnych marek i typów. Serwis także u klienta."
+  >
+    <div style="margin-top:1.5rem"><a href="#zglos-serwis" class="btn btn--accent">Zgłoś serwis</a></div>
+  </PageHero>
+
+  <section class="section">
+    <div class="wrap sgrid">
+      <div>
+        <h2>Zakres serwisu</h2>
+        <ul class="checks">
+          <li>serwis i naprawy wózków widłowych różnych marek,</li>
+          <li>serwis i naprawy podnośników koszowych,</li>
+          <li>obsługa poodbiorcza wózków i podnośników w zakresie serwisowania u klienta,</li>
+          <li>comiesięczne przeglądy okresowe urządzeń odebranych przez UDT,</li>
+          <li>kompleksowa pomoc w przygotowaniu wózków i podnośników do odbioru przez UDT,</li>
+          <li>szybka dostawa części zamiennych od dostawców krajowych i zagranicznych,</li>
+          <li>opony do wózków widłowych,</li>
+          <li>transport i pomoc drogowa do 6,5 t.</li>
+        </ul>
+        <h3>Do uzupełnienia przez firmę</h3>
+        <Todo block>obsługiwane marki (lista), typowe naprawy, czas reakcji, obszar dojazdu, zasady wyceny, gwarancja na naprawę, godziny pracy</Todo>
+      </div>
+      <figure class="small-photo">
+        <img src="/img/samochody-serwisowe-jk-serwis.webp" width="556" height="417" alt="Samochody serwisowe J.K. SERWIS przed siedzibą firmy" />
+        <figcaption>Samochody serwisowe J.K. SERWIS</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section section--grey" id="zglos-serwis">
+    <div class="wrap split">
+      <div>
+        <h2>Zgłoś serwis</h2>
+        <p class="lead">Opisz krótko problem – oddzwonimy. W pilnej sprawie najlepiej zadzwonić.</p>
+        <p><a href="/przeglady-udt/">Przeglądy UDT – jakie urządzenia →</a></p>
+      </div>
+      <div class="panel"><ServiceForm id="form-serwis-p" /></div>
+    </div>
+  </section>
+</Base>
+<style>
+  .sgrid { display: grid; gap: 2.5rem; align-items: start; }
+  @media (min-width: 900px) { .sgrid { grid-template-columns: 1.3fr 1fr; } }
+</style>

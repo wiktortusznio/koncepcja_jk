@@ -1,0 +1,3 @@
+# KONCEPCJA – nie indeksować
+User-agent: *
+Disallow: /

@@ -1,0 +1,75 @@
+---
+import { firma } from '../data/firma';
+const nav = [
+  { href: '/serwis-wozkow-widlowych/', label: 'Serwis' },
+  { href: '/przeglady-udt/', label: 'Przeglądy UDT' },
+  { href: '/wozki-widlowe-uzywane/', label: 'Wózki na sprzedaż' },
+  { href: '/kurs-wozki-widlowe/', label: 'Kurs na wózki' },
+  { href: '/#kontakt', label: 'Kontakt' },
+];
+const path = Astro.url.pathname;
+const tel = firma.telefony[0];
+---
+<header class="hdr">
+  <div class="wrap hdr__in">
+    <a href="/" class="hdr__logo" aria-label="J.K. SERWIS – strona główna">
+      <img src="/img/jkserwis-logo.png" width="98" height="77" alt="J.K. SERWIS" />
+    </a>
+    <nav class="hdr__nav" aria-label="Główna nawigacja">
+      <ul>
+        {nav.map((n) => (
+          <li><a href={n.href} aria-current={path === n.href ? 'page' : undefined}>{n.label}</a></li>
+        ))}
+      </ul>
+    </nav>
+    <a class="hdr__tel" href={tel.href}>
+      <span class="hdr__tel-l">Zadzwoń</span>
+      <span class="hdr__tel-n">{tel.label}</span>
+    </a>
+  </div>
+  <nav class="hdr__mnav wrap" aria-label="Nawigacja (mobilna)">
+    <ul>
+      {nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+    </ul>
+  </nav>
+</header>
+<style>
+  .hdr { background: #fff; border-bottom: 4px solid var(--red); position: relative; z-index: 20; }
+  .hdr__in { display: flex; align-items: center; gap: 1.5rem; min-height: 5.25rem; }
+  .hdr__logo { flex: none; display: block; }
+  .hdr__logo img { width: auto; height: 64px; }
+  .hdr__nav { margin-left: auto; }
+  .hdr__nav ul, .hdr__mnav ul { list-style: none; margin: 0; padding: 0; display: flex; }
+  .hdr__nav ul { gap: 0.25rem; }
+  .hdr__nav a {
+    display: block; padding: 0.55rem 0.75rem;
+    font-weight: 700; color: var(--ink); text-decoration: none; border-radius: var(--radius);
+  }
+  .hdr__nav a:hover { background: var(--paper-2); }
+  .hdr__nav a[aria-current='page'] { color: var(--link); box-shadow: inset 0 -3px 0 var(--red); }
+  .hdr__tel {
+    display: grid; line-height: 1.1; text-decoration: none;
+    background: var(--accent); color: #fff; padding: 0.55rem 1rem; border-radius: var(--radius);
+  }
+  .hdr__tel:hover { background: var(--accent-hover); color: #fff; }
+  .hdr__tel-l { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; opacity: 0.85; }
+  .hdr__tel-n { font-weight: 800; font-size: 1.2rem; font-stretch: 90%; white-space: nowrap; }
+  .hdr__mnav { display: none; }
+
+  @media (max-width: 1060px) {
+    .hdr__nav { display: none; }
+    .hdr__tel { margin-left: auto; }
+    .hdr__mnav { display: block; overflow-x: auto; padding-bottom: 0.5rem; scrollbar-width: none; }
+    .hdr__mnav ul { gap: 0.4rem; }
+    .hdr__mnav a {
+      display: block; white-space: nowrap; padding: 0.4rem 0.75rem;
+      font-weight: 700; font-size: 0.92rem; color: var(--ink); text-decoration: none;
+      background: var(--paper-2); border-radius: 999px;
+    }
+  }
+  @media (max-width: 480px) {
+    .hdr__in { min-height: 4.5rem; gap: 0.75rem; }
+    .hdr__logo img { height: 52px; }
+    .hdr__tel-n { font-size: 1.05rem; }
+  }
+</style>

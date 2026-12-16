@@ -1,0 +1,57 @@
+---
+import { firma } from '../data/firma';
+import { config } from '../config';
+---
+<footer class="ftr">
+  <div class="wrap ftr__grid">
+    <div>
+      <p class="ftr__name">{firma.nazwaPelna}</p>
+      <p>NIP {firma.nip}</p>
+      <!-- DO POTWIERDZENIA: który adres jest aktualny / siedziba vs warsztat -->
+      {firma.adresy.map((a) => (
+        <p>{a.ulica}<br />{a.kod} {a.miasto}</p>
+      ))}
+      <p><span class="todo">[DO POTWIERDZENIA: który adres jest aktualny]</span></p>
+    </div>
+    <div>
+      <p class="ftr__h">Kontakt</p>
+      <ul class="ftr__list">
+        {firma.telefony.map((t) => <li><a href={t.href}>{t.label}</a></li>)}
+        <li><a href={`mailto:${firma.email}`}>{firma.email}</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="ftr__h">Oferta</p>
+      <ul class="ftr__list">
+        <li><a href="/serwis-wozkow-widlowych/">Serwis wózków widłowych</a></li>
+        <li><a href="/przeglady-udt/">Przeglądy UDT</a></li>
+        <li><a href="/wozki-widlowe-uzywane/">Wózki widłowe używane</a></li>
+        <li><a href="/kurs-wozki-widlowe/">Kurs na wózki widłowe</a></li>
+      </ul>
+    </div>
+    <div>
+      <a href={firma.rzetelnaFirma.href} target="_blank" rel="noopener" class="ftr__badge">
+        <img src="/img/rzetelna-firma-odznaka.png" width="136" height="59" alt="Rzetelna Firma – wizytówka J.K. SERWIS" loading="lazy" />
+      </a>
+    </div>
+  </div>
+  <div class="wrap ftr__bottom">
+    <span>© {new Date().getFullYear()} {firma.nazwa}</span>
+    {config.koncepcja && <span>Wstępna koncepcja – to nie jest oficjalna strona J.K. SERWIS.</span>}
+  </div>
+</footer>
+<style>
+  .ftr { background: #161314; color: #d2cbcc; font-size: 0.95rem; padding-top: 3rem; }
+  .ftr a { color: #fff; text-decoration: none; }
+  .ftr a:hover { text-decoration: underline; }
+  .ftr__grid { display: grid; gap: 2rem; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+  .ftr p { margin: 0 0 0.7rem; }
+  .ftr__name { color: #fff; font-weight: 800; font-size: 1.1rem; }
+  .ftr__h { color: #fff; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.82rem; }
+  .ftr__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.4rem; }
+  .ftr__badge img { width: 136px; height: 59px; }
+  .ftr__bottom {
+    display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; justify-content: space-between;
+    margin-top: 2.5rem; padding: 1.25rem 0; border-top: 1px solid #3a3435; font-size: 0.85rem; color: #a39b9c;
+  }
+</style>

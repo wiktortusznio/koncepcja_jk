@@ -1,0 +1,29 @@
+---
+import { firma } from '../data/firma';
+const tel = firma.telefony[0];
+---
+<div class="mbar" aria-label="Szybki kontakt">
+  <a href={tel.href} class="mbar__call">
+    <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>
+    Zadzwoń
+  </a>
+  <a href="/#zglos-serwis" class="mbar__form">Zgłoś serwis</a>
+</div>
+<style>
+  .mbar { display: none; }
+  @media (max-width: 860px) {
+    .mbar {
+      position: fixed; inset: auto 0 0 0; z-index: 50;
+      display: grid; grid-template-columns: 1fr 1fr;
+      box-shadow: 0 -4px 16px rgba(0,0,0,.18);
+      padding-bottom: env(safe-area-inset-bottom);
+      background: var(--brand-ink);
+    }
+    .mbar a {
+      display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+      min-height: 3.6rem; font-weight: 800; font-size: 1.1rem; text-decoration: none;
+    }
+    .mbar__call { background: var(--brand); color: #fff; }
+    .mbar__form { background: var(--accent); color: var(--accent-ink); }
+  }
+</style>
