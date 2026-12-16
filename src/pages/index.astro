@@ -1,0 +1,320 @@
+---
+import Base from '../layouts/Base.astro';
+import CallLinks from '../components/CallLinks.astro';
+import ServiceForm from '../components/ServiceForm.astro';
+import OrderForm from '../components/OrderForm.astro';
+import WozekCard from '../components/WozekCard.astro';
+import Todo from '../components/Todo.astro';
+import { firma, mapsUrl } from '../data/firma';
+import { wozki } from '../data/wozki';
+---
+<Base
+  title="Wózki widłowe Kraków – sprzedaż, serwis, przeglądy UDT, kurs | J.K. SERWIS"
+  description="Używane wózki widłowe Linde od 1,6 t, serwis wózków i podnośników koszowych, przeglądy UDT, pomoc drogowa do 6,5 t i szkolenia operatorów. Kraków i okolice."
+>
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div class="wrap hero__grid">
+      <div class="hero__text">
+        <p class="eyebrow">J.K. SERWIS · Kraków i okolice</p>
+        <h1>Wózki widłowe: <span class="hl">sprzedaż, serwis</span> i&nbsp;szkolenia</h1>
+        <p class="lead">Używane wózki widłowe, serwis i przeglądy UDT wózków oraz podnośników, pomoc drogowa i szkolenia operatorów wózków widłowych.</p>
+        <div class="hero__calls">
+          <span class="hero__calls-l">Zadzwoń:</span>
+          <CallLinks />
+        </div>
+      </div>
+      <figure class="hero__photo">
+        <img src="/img/wozek-widlowy-linde-h120.webp" width="556" height="398" alt="Wózek widłowy Linde" fetchpriority="high" />
+      </figure>
+    </div>
+
+    <div class="wrap paths" role="list">
+      <a class="path path--urgent" href="#zglos-serwis" role="listitem">
+        <span class="path__n">1</span>
+        <span class="path__t">Wózek stoi – potrzebuję serwisu</span>
+        <span class="path__d">Zadzwoń albo zgłoś usterkę formularzem. Serwis także u klienta.</span>
+        <span class="path__go" aria-hidden="true">Zgłoś serwis →</span>
+      </a>
+      <a class="path" href="#wozki" role="listitem">
+        <span class="path__n">2</span>
+        <span class="path__t">Szukam wózka</span>
+        <span class="path__d">Kupno, wynajem albo sprowadzenie wózka na zamówienie.</span>
+        <span class="path__go" aria-hidden="true">Zobacz wózki →</span>
+      </a>
+      <a class="path" href="/kurs-wozki-widlowe/" role="listitem">
+        <span class="path__n">3</span>
+        <span class="path__t">Kurs na wózki widłowe</span>
+        <span class="path__d">Szkolenie operatorów wózków widłowych. Terminy i zapisy.</span>
+        <span class="path__go" aria-hidden="true">O kursie →</span>
+      </a>
+    </div>
+
+    <div class="strip">
+      <ul class="wrap">
+        <li>Używane Linde od 1,6 t</li>
+        <li>Serwis wózków i podnośników</li>
+        <li>Przeglądy UDT</li>
+        <li>Pomoc drogowa do 6,5 t</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ USŁUGI ============ -->
+  <section class="section" id="uslugi">
+    <div class="wrap">
+      <p class="eyebrow">Usługi</p>
+      <h2>Co robimy</h2>
+
+      <div class="feat">
+        <img src="/img/samochody-serwisowe-jk-serwis.webp" width="556" height="417" alt="Samochody serwisowe J.K. SERWIS przed siedzibą firmy" loading="lazy" />
+        <div>
+          <h3 class="feat__h">Serwis i naprawy wózków widłowych i podnośników koszowych</h3>
+          <p>Wieloletnie doświadczenie w serwisowaniu i naprawie wózków widłowych oraz podnośników koszowych.</p>
+          <ul class="checks">
+            <li>naprawy wózków widłowych i podnośników koszowych różnych marek i typów,</li>
+            <li>serwis u klienta, także obsługa poodbiorcza urządzeń,</li>
+            <li>comiesięczne przeglądy okresowe urządzeń odebranych przez UDT,</li>
+            <li>części zamienne od dostawców krajowych i zagranicznych.</li>
+          </ul>
+          <p><Todo>czas reakcji, obszar dojazdu, stawki lub zasady wyceny</Todo></p>
+          <a class="btn btn--brand" href="/serwis-wozkow-widlowych/">Serwis wózków widłowych – więcej</a>
+        </div>
+      </div>
+
+      <div class="feat feat--udt">
+        <div>
+          <h3 class="feat__h">Przeglądy konserwacyjne UDT</h3>
+          <p>Wózki widłowe, klapy załadowcze, podnośniki koszowe i żurawie przenośne. Pomagamy też przygotować urządzenie do odbioru UDT.</p>
+          <a class="btn btn--brand" href="#udt">Jakie urządzenia?</a>
+        </div>
+      </div>
+
+      <ul class="more">
+        <li>
+          <h3>Sprzedaż używanych wózków</h3>
+          <p>Od 1,6 t – Diesel, LPG i elektryczne, głównie Linde. Stan techniczny weryfikowany, wózki spełniają wymagania UDT.</p>
+          <a href="#wozki">Wózki na sprzedaż</a>
+        </li>
+        <li>
+          <h3>Wynajem wózków</h3>
+          <p><Todo>warunki wynajmu: okres, dostępne wózki, cena, dowóz</Todo></p>
+          <a href="#zamowienie-wozka">Zapytaj o wynajem</a>
+        </li>
+        <li>
+          <h3>Transport i pomoc drogowa</h3>
+          <p>Do 6,5 t. <Todo>zasięg, dostępność (np. weekendy), sposób zamawiania</Todo></p>
+          <a href="#kontakt">Zadzwoń</a>
+        </li>
+        <li>
+          <h3>Części zamienne i opony</h3>
+          <p>Szybka dostawa części – współpracujemy z dostawcami krajowymi i zagranicznymi. Oferujemy też opony do wózków widłowych.</p>
+          <a href="#kontakt">Zapytaj o część</a>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ UDT ============ -->
+  <section class="section section--dark" id="udt">
+    <div class="wrap udt">
+      <div>
+        <p class="eyebrow">Przeglądy UDT</p>
+        <h2>Przeglądy konserwacyjne urządzeń dozorowych</h2>
+        <p class="lead">Robimy przeglądy konserwacyjne i pomagamy przygotować urządzenie do odbioru UDT. Urządzeniom odebranym przez UDT wykonujemy comiesięczne przeglądy okresowe.</p>
+        <a class="btn btn--accent" href="/przeglady-udt/">Przeglądy UDT – szczegóły</a>
+      </div>
+      <ol class="udt__list">
+        <li><span>01</span>Wózki widłowe</li>
+        <li><span>02</span>Klapy załadowcze</li>
+        <li><span>03</span>Podnośniki koszowe</li>
+        <li><span>04</span>Żurawie przenośne</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ ZGŁOŚ SERWIS ============ -->
+  <section class="section" id="zglos-serwis">
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow">Wózek stoi?</p>
+        <h2>Zgłoś serwis</h2>
+        <p class="lead">Najszybciej telefonicznie. Jeśli nie możesz rozmawiać – opisz problem, oddzwonimy.</p>
+        <div class="callbox">
+          <CallLinks variant="stack" />
+          <p class="callbox__h"><Todo>godziny pracy serwisu</Todo></p>
+        </div>
+        <figure class="small-photo">
+          <img src="/img/pomoc-drogowa-transport-wozka.webp" width="556" height="416" alt="Pomoc drogowa J.K. SERWIS z wózkiem widłowym i podnośnikiem na lawecie" loading="lazy" />
+          <figcaption>Transport i pomoc drogowa do 6,5 t</figcaption>
+        </figure>
+      </div>
+      <div class="panel">
+        <ServiceForm />
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ WÓZKI NA SPRZEDAŻ ============ -->
+  <section class="section section--grey" id="wozki">
+    <div class="wrap">
+      <p class="eyebrow">Wózki na sprzedaż</p>
+      <h2>Używane wózki widłowe – głównie Linde</h2>
+      <p class="lead">Wózki od 1,6 t: Diesel, LPG i elektryczne. Stan techniczny weryfikowany, wózki spełniają wymagania UDT.</p>
+      <Todo block>aktualna lista wózków (model, napęd, udźwig, rok, motogodziny, cena) i zdjęcia – karty poniżej to szablon</Todo>
+      <div class="wgrid">
+        {wozki.map((w) => <WozekCard w={w} />)}
+      </div>
+      <p class="wmore"><a href="/wozki-widlowe-uzywane/">Wszystkie wózki widłowe używane →</a></p>
+
+      <div class="order" id="zamowienie-wozka">
+        <div>
+          <h3 class="order__h">Nie ma tego, czego szukasz?<br />Sprowadzimy wózek na zamówienie.</h3>
+          <p>Napisz, jakiego wózka potrzebujesz – do kupienia albo do wynajęcia. Oddzwonimy z propozycją.</p>
+        </div>
+        <div class="panel">
+          <OrderForm />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SZKOLENIA ============ -->
+  <section class="section" id="szkolenia">
+    <div class="wrap kurs">
+      <figure class="small-photo">
+        <img src="/img/szkolenie-operator-wozka.webp" width="556" height="306" alt="Operator wózka widłowego w kamizelce i kasku" loading="lazy" />
+      </figure>
+      <div>
+        <p class="eyebrow">Szkolenia</p>
+        <h2>Kurs na wózki widłowe w Krakowie</h2>
+        <p class="lead">Prowadzimy szkolenia operatorów wózków widłowych. Na osobnej stronie zebraliśmy wszystko o kursie i formularz zapisu.</p>
+        <p><Todo>dla kogo, terminy, cena, czas trwania, egzamin</Todo></p>
+        <a class="btn btn--brand" href="/kurs-wozki-widlowe/">Kurs na wózki widłowe – zapisy</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ KONTAKT ============ -->
+  <section class="section section--grey" id="kontakt">
+    <div class="wrap">
+      <p class="eyebrow">Kontakt</p>
+      <h2>{firma.nazwa}</h2>
+      <div class="contact">
+        <div>
+          <h3>Telefon</h3>
+          <CallLinks variant="stack" />
+          <h3 class="mt">E-mail</h3>
+          <p><a class="mail" href={`mailto:${firma.email}`}>{firma.email}</a></p>
+        </div>
+        <div>
+          <h3>Adres</h3>
+          <!-- DO POTWIERDZENIA: który adres jest aktualny / siedziba vs warsztat -->
+          <p><Todo kind="potwierdzenia">na obecnej stronie są dwa różne adresy – który jest aktualny (siedziba / warsztat)?</Todo></p>
+          {firma.adresy.map((a) => (
+            <address>
+              <strong>{a.ulica}</strong><br />{a.kod} {a.miasto}<br />
+              <a href={mapsUrl(a)} target="_blank" rel="noopener">Pokaż na mapie Google</a>
+              <span class="src">źródło: {a.zrodlo}</span>
+            </address>
+          ))}
+        </div>
+        <div>
+          <h3>Dane firmy</h3>
+          <p>{firma.nazwaPelna}<br />NIP {firma.nip}</p>
+          <a href={firma.rzetelnaFirma.href} target="_blank" rel="noopener" class="badge" title="Wizytówka w programie Rzetelna Firma">
+            <img src="/img/rzetelna-firma-odznaka.png" width="136" height="59" alt="Rzetelna Firma – wizytówka J.K. SERWIS" loading="lazy" />
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  /* ---- Hero ---- */
+  .hero { background: var(--paper-2); padding-top: clamp(2rem, 5vw, 4rem); }
+  .hero__grid { display: grid; gap: 2rem; align-items: center; grid-template-columns: 1fr; }
+  @media (min-width: 960px) { .hero__grid { grid-template-columns: 1.35fr 1fr; gap: 3rem; } }
+  .hero h1 { margin-bottom: 0.4em; }
+  .hl { color: var(--link); }
+  .hero__calls { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; margin-top: 1.5rem; }
+  .hero__calls-l { font-weight: 700; color: var(--muted); }
+  .hero__photo { margin: 0; justify-self: center; max-width: 480px; }
+  .hero__photo img { border-radius: var(--radius); border: 6px solid #fff; box-shadow: 0 10px 30px rgba(0,0,0,.12); }
+  @media (max-width: 959px) { .hero__photo { display: none; } .paths { margin-top: 1.75rem; } }
+
+  .paths { display: grid; gap: 1rem; margin-top: 2.5rem; grid-template-columns: 1fr; position: relative; z-index: 1; }
+  @media (min-width: 860px) { .paths { grid-template-columns: repeat(3, 1fr); } }
+  .path {
+    display: grid; grid-template-columns: auto 1fr; gap: 0.2rem 0.9rem; align-content: start;
+    padding: 1.25rem 1.25rem 1.1rem; background: #fff; color: var(--ink); text-decoration: none;
+    border: 2px solid var(--line); border-top: 6px solid var(--brand); border-radius: var(--radius);
+    transition: border-color .15s, transform .15s;
+  }
+  .path:hover { border-color: var(--brand); color: var(--ink); transform: translateY(-2px); }
+  .path--urgent { border-top-color: var(--red); }
+  .path__n {
+    grid-row: span 3; width: 2.4rem; height: 2.4rem; display: grid; place-items: center;
+    background: var(--brand); color: #fff; font-weight: 800; font-size: 1.2rem; border-radius: 50%;
+  }
+  .path--urgent .path__n { background: var(--accent); color: #fff; }
+  .path__t { font-weight: 800; font-size: 1.3rem; line-height: 1.15; font-stretch: 88%; }
+  .path__d { color: var(--ink-2); font-size: 0.97rem; }
+  .path__go { color: var(--link); font-weight: 700; margin-top: 0.35rem; }
+
+  .strip { background: var(--brand); color: #fff; margin-top: -1.5rem; padding: 2.6rem 0 1rem; }
+  .strip ul { list-style: none; margin: 0 auto; padding: 0; display: flex; flex-wrap: wrap; gap: 0.4rem 2rem; justify-content: center; }
+  .strip li { font-weight: 700; font-size: 1.02rem; display: flex; align-items: center; gap: 0.6rem; }
+  .strip li::before { content: ''; width: 0.55rem; height: 0.55rem; background: var(--red); transform: rotate(45deg); }
+
+  /* ---- Usługi ---- */
+  .feat { display: grid; gap: 2rem; align-items: center; margin: 2rem 0; padding: 1.5rem; background: var(--paper-2); border-left: 6px solid var(--red); border-radius: var(--radius); }
+  @media (min-width: 860px) { .feat { grid-template-columns: minmax(0, 420px) 1fr; padding: 2rem; } }
+  .feat img { border-radius: var(--radius); }
+  .feat__h { font-size: clamp(1.35rem, 2.4vw, 1.75rem); }
+  .feat--udt { border-left-color: var(--brand); grid-template-columns: 1fr; }
+  .more { list-style: none; padding: 0; margin: 2rem 0 0; display: grid; gap: 0; grid-template-columns: 1fr; border-top: 2px solid var(--ink); }
+  @media (min-width: 760px) { .more { grid-template-columns: 1fr 1fr; column-gap: 3rem; } }
+  .more li { padding: 1.2rem 0; border-bottom: 1px solid var(--line); }
+  .more h3 { font-size: 1.15rem; margin-bottom: 0.35rem; }
+  .more p { margin-bottom: 0.4rem; color: var(--ink-2); }
+  .more a { font-weight: 700; }
+
+  /* ---- UDT ---- */
+  .udt { display: grid; gap: 2.5rem; align-items: center; }
+  @media (min-width: 960px) { .udt { grid-template-columns: 1.1fr 1fr; } }
+  .udt__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.75rem; }
+  .udt__list li {
+    display: flex; align-items: baseline; gap: 1rem;
+    padding: 1.1rem 1.25rem; background: rgba(255,255,255,.07); border-left: 4px solid var(--red);
+    font-weight: 800; font-size: clamp(1.25rem, 2.4vw, 1.6rem); font-stretch: 88%;
+  }
+  .udt__list span { color: var(--accent-on-dark); font-size: 0.95rem; font-weight: 700; }
+
+  /* ---- Zgłoś serwis ---- */
+  .callbox { background: var(--brand-ink); color: #fff; padding: 1.25rem 1.5rem; border-radius: var(--radius); margin-bottom: 1.5rem; }
+  .callbox__h { margin: 0.75rem 0 0; }
+
+  /* ---- Wózki ---- */
+  .wgrid { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); margin-top: 1.5rem; }
+  .wmore { margin: 1.25rem 0 0; font-weight: 700; }
+  .order { display: grid; gap: 2rem; margin-top: 3rem; padding-top: 2.5rem; border-top: 2px solid var(--ink); }
+  @media (min-width: 960px) { .order { grid-template-columns: 1fr 1.3fr; } }
+  .order__h { font-size: clamp(1.5rem, 3vw, 2rem); }
+
+  /* ---- Szkolenia ---- */
+  .kurs { display: grid; gap: 2rem; align-items: center; }
+  @media (min-width: 860px) { .kurs { grid-template-columns: minmax(0, 420px) 1fr; gap: 3rem; } }
+
+  /* ---- Kontakt ---- */
+  .contact { display: grid; gap: 2rem; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+  .contact h3 { font-size: 1rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+  .contact .mt { margin-top: 1.5rem; }
+  
+  .mail { font-weight: 700; font-size: 1.15rem; }
+  address { font-style: normal; margin-bottom: 1.1rem; padding-left: 0.9rem; border-left: 3px solid var(--line); }
+  address .src { display: block; font-size: 0.82rem; color: var(--muted); }
+  .badge { display: inline-block; background: var(--brand); padding: 0.6rem 0.8rem; border-radius: var(--radius); margin-top: 0.5rem; }
+  .badge img { width: 136px; height: 59px; }
+</style>

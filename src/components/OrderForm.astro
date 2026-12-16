@@ -1,0 +1,40 @@
+---
+import Form from './Form.astro';
+const id = 'form-wozek';
+---
+<Form id={id} subject="Zapytanie o wózek – strona www" submitLabel="Wyślij zapytanie">
+  <div class="form__row form__row--2">
+    <div class="field">
+      <label for={`${id}-cel`}>Interesuje mnie</label>
+      <select id={`${id}-cel`} name="cel" required>
+        <option value="">— wybierz —</option>
+        <option>Kupno wózka z oferty</option>
+        <option>Sprowadzenie wózka na zamówienie</option>
+        <option>Wynajem wózka</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for={`${id}-naped`}>Napęd</label>
+      <select id={`${id}-naped`} name="naped">
+        <option value="">bez znaczenia</option>
+        <option>Diesel</option>
+        <option>LPG</option>
+        <option>Elektryczny</option>
+      </select>
+    </div>
+  </div>
+  <div class="form__row form__row--2">
+    <div class="field">
+      <label for={`${id}-udzwig`}>Udźwig <span class="hint">(t)</span></label>
+      <input id={`${id}-udzwig`} name="udzwig" type="text" inputmode="decimal" placeholder="np. 1,6" />
+    </div>
+    <div class="field">
+      <label for={`${id}-telefon`}>Telefon</label>
+      <input id={`${id}-telefon`} name="telefon" type="tel" required autocomplete="tel" inputmode="tel" />
+    </div>
+  </div>
+  <div class="field">
+    <label for={`${id}-opis`}>Czego szukasz? <span class="hint">(marka, wysokość podnoszenia, budżet, termin…)</span></label>
+    <textarea id={`${id}-opis`} name="opis"></textarea>
+  </div>
+</Form>

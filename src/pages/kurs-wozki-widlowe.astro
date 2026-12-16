@@ -1,0 +1,165 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import CourseForm from '../components/CourseForm.astro';
+import Todo from '../components/Todo.astro';
+
+/*
+ * PODSTRONA KURSU – struktura gotowa pod treść.
+ * Na obecnej stronie firmy o szkoleniach jest jedno zdanie, dlatego NIE wpisujemy tu
+ * żadnych faktów o egzaminie, uprawnieniach, cenach czy terminach. Wszystko od firmy.
+ */
+const facts = [
+  { k: 'Najbliższy termin', v: 'terminy' },
+  { k: 'Cena', v: 'cena kursu i co obejmuje' },
+  { k: 'Czas trwania', v: 'liczba godzin / dni' },
+  { k: 'Miejsce zajęć', v: 'adres zajęć teoretycznych i praktycznych' },
+];
+
+const faq = [
+  'Czy kurs jest dla osób bez doświadczenia?',
+  'Czy mogę zapisać się prywatnie, bez skierowania z pracy?',
+  'Jak wygląda egzamin i kto go przeprowadza?',
+  'Jakie uprawnienia otrzymam po kursie?',
+  'Czy można zapłacić w ratach / czy firma wystawia fakturę?',
+  'Co, jeśli nie zdam egzaminu za pierwszym razem?',
+];
+---
+<Base
+  title="Kurs na wózki widłowe Kraków – szkolenie operatorów | J.K. SERWIS"
+  description="Kurs na wózki widłowe w Krakowie i okolicach: szkolenie operatorów wózków widłowych w J.K. SERWIS. Terminy, cena, przebieg kursu i zapisy."
+>
+  <PageHero
+    crumb="Kurs na wózki widłowe"
+    eyebrow="Szkolenia · Kraków"
+    title="Kurs na wózki widłowe w Krakowie"
+    lead="J.K. SERWIS prowadzi szkolenia operatorów wózków widłowych. Firma na co dzień sprzedaje, serwisuje i przegląda wózki widłowe."
+  >
+    <div class="hero-cta">
+      <a href="#zapisy" class="btn btn--accent">Zapisz się na kurs</a>
+      <a href="#faq" class="btn btn--ghost">Najczęstsze pytania</a>
+    </div>
+  </PageHero>
+
+  <section class="section kfacts-s">
+    <div class="wrap">
+      <dl class="kfacts">
+        {facts.map((f) => (
+          <div><dt>{f.k}</dt><dd><Todo>{f.v}</Todo></dd></div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <section class="section section--grey">
+    <div class="wrap kgrid">
+      <figure class="kphoto">
+        <img src="/img/szkolenie-operator-wozka.webp" width="556" height="306" alt="Operator wózka widłowego w kamizelce i kasku" />
+      </figure>
+      <div>
+        <h2>Dla kogo jest kurs</h2>
+        <Todo block>dla kogo jest kurs: wymagania (wiek, wykształcenie, badania lekarskie?), czy osoby prywatne mogą zapisać się samodzielnie, czy firmy mogą zgłosić grupę pracowników</Todo>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>Przebieg kursu</h2>
+      <ol class="steps">
+        <li><span class="steps__n">1</span><div><h3>Zapis</h3><p><Todo>jak wygląda zapis i potwierdzenie miejsca</Todo></p></div></li>
+        <li><span class="steps__n">2</span><div><h3>Zajęcia teoretyczne</h3><p><Todo>zakres, liczba godzin, forma</Todo></p></div></li>
+        <li><span class="steps__n">3</span><div><h3>Zajęcia praktyczne</h3><p><Todo>na jakich wózkach, gdzie, ile godzin</Todo></p></div></li>
+        <li><span class="steps__n">4</span><div><h3>Egzamin</h3><p><Todo>kto przeprowadza egzamin, gdzie i kiedy</Todo></p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section section--dark">
+    <div class="wrap two">
+      <div>
+        <h2>Egzamin</h2>
+        <Todo block>opis egzaminu i uzyskiwanych uprawnień – wyłącznie według informacji od firmy</Todo>
+      </div>
+      <div>
+        <h2>Co zabrać</h2>
+        <Todo block>lista rzeczy / dokumentów na kurs i na egzamin</Todo>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap two">
+      <div>
+        <h2>Termin</h2>
+        <Todo block>najbliższe terminy kursów (daty, godziny, liczba miejsc)</Todo>
+      </div>
+      <div>
+        <h2>Cena</h2>
+        <Todo block>cena kursu, co obejmuje (egzamin, materiały), forma płatności, faktura</Todo>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--grey" id="faq">
+    <div class="wrap faq-w">
+      <h2>Najczęstsze pytania</h2>
+      <p class="lead">Pytania przygotowane pod to, czego zwykle szukają kandydaci. Odpowiedzi – od firmy.</p>
+      <div class="faq">
+        {faq.map((q) => (
+          <details>
+            <summary>{q}</summary>
+            <p><Todo>odpowiedź</Todo></p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="zapisy">
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow">Zapisy</p>
+        <h2>Zapisz się albo zapytaj o termin</h2>
+        <p class="lead">Zostaw imię i telefon – oddzwonimy z informacją o najbliższym kursie. Można też po prostu zadzwonić.</p>
+      </div>
+      <div class="panel">
+        <CourseForm />
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero-cta { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem; }
+  .kfacts-s { padding: 2rem 0; }
+  .kfacts { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); margin: 0; }
+  .kfacts div { border-top: 4px solid var(--red); padding-top: 0.75rem; }
+  .kfacts dt { font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+  .kfacts dd { margin: 0.35rem 0 0; font-size: 1.05rem; }
+
+  .kgrid { display: grid; gap: 2rem; align-items: center; }
+  @media (min-width: 860px) { .kgrid { grid-template-columns: minmax(0, 420px) 1fr; gap: 3rem; } }
+  .kphoto { margin: 0; }
+  .kphoto img { border-radius: var(--radius); }
+
+  .steps { list-style: none; margin: 1.5rem 0 0; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); counter-reset: s; }
+  .steps li { display: flex; gap: 1rem; padding: 1.25rem; border: 2px solid var(--line); border-radius: var(--radius); }
+  .steps__n { flex: none; width: 2.4rem; height: 2.4rem; display: grid; place-items: center; background: var(--brand); color: #fff; font-weight: 800; border-radius: 50%; }
+  .steps h3 { font-size: 1.15rem; margin-bottom: 0.4rem; }
+  .steps p { margin: 0; }
+
+  .two { display: grid; gap: 2.5rem; }
+  @media (min-width: 860px) { .two { grid-template-columns: 1fr 1fr; } }
+  .section--dark .todo--block { background: rgba(255, 243, 196, .95); }
+
+  .faq-w { max-width: 860px; }
+  .faq { display: grid; gap: 0.6rem; margin-top: 1.5rem; }
+  .faq details { background: #fff; border: 2px solid var(--line); border-radius: var(--radius); }
+  .faq summary { cursor: pointer; padding: 1rem 1.2rem; font-weight: 700; font-size: 1.08rem; list-style: none; display: flex; justify-content: space-between; gap: 1rem; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: '+'; font-size: 1.5rem; line-height: 1; color: var(--link); }
+  .faq details[open] summary::after { content: '–'; }
+  .faq details p { padding: 0 1.2rem 1rem; margin: 0; }
+
+</style>

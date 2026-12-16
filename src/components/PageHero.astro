@@ -1,0 +1,23 @@
+---
+import CallLinks from './CallLinks.astro';
+interface Props { eyebrow: string; title: string; lead?: string; crumb: string }
+const { eyebrow, title, lead, crumb } = Astro.props;
+---
+<section class="phero">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Okruszki"><a href="/">Strona główna</a> <span aria-hidden="true">›</span> <span>{crumb}</span></nav>
+    <p class="eyebrow">{eyebrow}</p>
+    <h1>{title}</h1>
+    {lead && <p class="lead">{lead}</p>}
+    <slot />
+    <div class="phero__calls"><CallLinks /></div>
+  </div>
+</section>
+<style>
+  .phero { background: var(--paper-2); border-bottom: 6px solid var(--red); padding: clamp(1.75rem, 4vw, 3.25rem) 0 clamp(2rem, 4vw, 3rem); }
+  .crumbs { font-size: 0.9rem; color: var(--muted); margin-bottom: 1.25rem; }
+  .crumbs a { color: var(--muted); }
+  .phero h1 { max-width: 22ch; }
+  .phero__calls { margin-top: 1.5rem; }
+  
+</style>

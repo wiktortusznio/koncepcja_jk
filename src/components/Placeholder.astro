@@ -1,0 +1,7 @@
+---
+interface Props { text?: string; ratio?: string }
+const { text = 'W finalnej wersji: zdjęcia Państwa wózków i realizacji', ratio } = Astro.props;
+---
+<div class="ph" style={ratio ? `aspect-ratio:${ratio}` : undefined} role="img" aria-label={text}>
+  <span>{text}</span>
+</div>
